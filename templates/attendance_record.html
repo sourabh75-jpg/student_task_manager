@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2 class="mb-4">Attendance Report</h2>
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        Student Attendance Records
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-striped table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Remark</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in attendance_record %}
+                <tr>
+                    <td>{{ record.attendance_id }}</td>
+
+                    <td>
+                        {{ record.first_name }}
+                        {{ record.last_name }}
+                    </td>
+
+                    <td>{{ record.course_name }}</td>
+
+                    <td>{{ record.attendance_date }}</td>
+
+                    <td>
+                        {% if record.attendance_status == 'Present' %}
+                            <span class="badge bg-success">Present</span>
+                        {% elif record.attendance_status == 'Absent' %}
+                            <span class="badge bg-danger">Absent</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Leave</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ record.remark }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No Attendance Records Found
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

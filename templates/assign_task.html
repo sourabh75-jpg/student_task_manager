@@ -1,0 +1,149 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Assign Task To Student</h2>
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        Assign New Task
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST" action="/assign_task">
+
+            <!-- Select Student -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Select Student
+                </label>
+
+                <select
+                    name="std_id"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">Select Student</option>
+
+                    {% for student in students %}
+
+                    <option value="{{ student.std_id }}">
+                        {{ student.first_name }}
+                        {{ student.last_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Select Task -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Select Task
+                </label>
+
+                <select
+                    name="task_id"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">Select Task</option>
+
+                    {% for task in tasks %}
+
+                    <option value="{{ task.task_id }}">
+                        {{ task.task_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Submission Status -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Submission Status
+                </label>
+
+                <select
+                    name="submission_status"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">Select Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Not Submitted">Not Submitted</option>
+
+                </select>
+
+            </div>
+
+            <!-- Marks -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Marks Obtained
+                </label>
+
+                <input
+                    type="number"
+                    name="marks_obtained"
+                    class="form-control"
+                    min="0"
+                    placeholder="Enter Marks"
+                    required
+                >
+
+            </div>
+
+            <!-- Remarks -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Remarks
+                </label>
+
+                <textarea
+                    name="remarks"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Enter Remarks"
+                ></textarea>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Assign Task
+            </button>
+
+            <a
+                href="/student_tasks"
+                class="btn btn-secondary"
+            >
+                View Task Report
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Total Students -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-primary shadow h-100">
+
+            <div class="card-body">
+
+                <h5>Total Students</h5>
+
+                <h2>{{ total_students }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Tasks -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-success shadow h-100">
+
+            <div class="card-body">
+
+                <h5>Total Tasks</h5>
+
+                <h2>{{ total_tasks }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Attendance -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-danger shadow h-100">
+
+            <div class="card-body">
+
+                <h5>Total Attendance</h5>
+
+                <h2>{{ total_attendance }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Courses -->
+    <div class="col-md-3">
+
+        <div class="card text-white bg-info shadow h-100">
+
+            <div class="card-body">
+
+                <h5>Total Courses</h5>
+
+                <h2>{{ total_courses }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Records -->
+    <div class="col-md-3">
+
+        <div class="card text-dark bg-warning shadow h-100">
+
+            <div class="card-body">
+
+                <h5>Total Records</h5>
+
+                <h2>{{ total_records }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

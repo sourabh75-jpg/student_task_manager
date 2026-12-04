@@ -1,0 +1,101 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="text-center mb-4">
+        Student Tasks Report
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Task Name</th>
+                    <th>Maximum Marks</th>
+                    <th>Obtained Marks</th>
+                    <th>Submission Status</th>
+                    <th>Task Status</th>
+                    <th>Submission Date</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for task in task_records %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ task.std_id }}</td>
+
+                    <td>
+                        {{ task.first_name }}
+                        {{ task.last_name }}
+                    </td>
+
+                    <td>{{ task.course_name }}</td>
+
+                    <td>{{ task.task_name }}</td>
+
+                    <td>{{ task.maximum_marks }}</td>
+
+                    <td>{{ task.marks_obtained or 0 }}</td>
+
+                    <td>
+                        {% if task.submission_status|lower == 'completed'
+                           or task.submission_status|lower == 'submitted' %}
+                            <span class="badge bg-success">
+                                {{ task.submission_status }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                {{ task.submission_status }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ task.task_status or 'N/A' }}</td>
+
+                    <td>{{ task.submission_date }}</td>
+
+                    <td>{{ task.remarks or '-' }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="11" class="text-center">
+                        No Student Task Records Found
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="mt-3">
+        <a href="/assign_task" class="btn btn-primary">
+            Assign New Task
+        </a>
+
+        <a href="/dashboard" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

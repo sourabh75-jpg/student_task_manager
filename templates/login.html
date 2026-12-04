@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+    <style>
+        .saurabh-jpeg{
+
+            width:50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+
+</head>
+<body class="bg-light">
+
+    <div 
+        class="modal fade"
+        id="welcomeModal"
+        tabindex="-1"
+        >
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header border-0">
+
+                    <button
+                    type="button"    
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                        
+                        ></button>
+                    </div>
+
+                    <div
+                        class="modal-body text-center">
+                            <img src="{{ url_for('static',filename='images/profile.jpeg') }}" 
+                                 alt="saurabh-picture"
+                                 class="saurabh-jpeg mb-3"
+                                 
+                                >
+                                 <h3>Hello </h3>
+
+                                <p>
+                                    Welcome to student Task Manager,
+                                    Proudly developed by <strong>Saurabh shirke</strong>
+                                </p>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+
+                        <h3 class="mb-4">
+                            Login
+                       </h3>
+
+                       {% if error %}
+
+                        <div class="alert alert-danger">
+
+                            {{ error }}
+
+                        </div>
+
+                       {% endif %}
+
+                      <!--Login Form-->
+                      <form method="POST">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Username
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="username"
+                                    class="form-control"
+                                    required
+                                />
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                 <label class="form-label">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    required
+                                />
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class=" btn btn-primary w-100"
+                            >
+                                Login
+                            </button>
+
+                      </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <script>
+        
+        document.addEventListener("DOMContentLoaded",function() {
+            const modal = new bootstrap.Modal(
+
+            document.getElementById('welcomeModal')
+            );
+
+            modal.show();
+        })
+
+
+    </script>
+
+</body>
+</html>
